@@ -1,0 +1,217 @@
+[
+ {
+  "id": "stale-idle",
+  "file": "pm_subsystem.sv",
+  "bug": "controller trusts 'idle' before its stop request has reached the domain (the original bug)",
+  "verdict": "KILLED",
+  "detected_by": "SVA a_quiesced_before_isolation",
+  "failing_runs": 2,
+  "runs": 16,
+  "first_failing": [
+   "pm_quiesce_test:990",
+   "pm_quiesce_test:1967"
+  ]
+ },
+ {
+  "id": "stale-power-good",
+  "file": "pm_ctrl.sv",
+  "bug": "power-up accepts a stale power-good from a switch still ramping down (the original bug)",
+  "verdict": "KILLED",
+  "detected_by": "SVA a_no_clock_without_power",
+  "failing_runs": 2,
+  "runs": 16,
+  "first_failing": [
+   "pm_por_test:990",
+   "pm_por_test:1967"
+  ]
+ },
+ {
+  "id": "write-when-full",
+  "file": "pm_domains.sv",
+  "bug": "domain A drives the FIFO write while it is full (the original bug)",
+  "verdict": "KILLED",
+  "detected_by": "SVA a_no_write_when_full",
+  "failing_runs": 8,
+  "runs": 16,
+  "first_failing": [
+   "pm_smoke_test:1967",
+   "pm_random_test:1967",
+   "pm_retention_test:1967"
+  ]
+ },
+ {
+  "id": "iso-before-reset-release",
+  "file": "pm_ctrl.sv",
+  "bug": "power-up removes isolation before releasing reset and restoring",
+  "verdict": "KILLED",
+  "detected_by": "SVA a_iso_release_needs_live_domain",
+  "failing_runs": 16,
+  "runs": 16,
+  "first_failing": [
+   "pm_smoke_test:990",
+   "pm_smoke_test:1967",
+   "pm_random_test:990"
+  ]
+ },
+ {
+  "id": "clock-before-power",
+  "file": "pm_ctrl.sv",
+  "bug": "power-up enables the clock before the supply is good",
+  "verdict": "KILLED",
+  "detected_by": "SVA a_no_clock_without_power",
+  "failing_runs": 16,
+  "runs": 16,
+  "first_failing": [
+   "pm_smoke_test:990",
+   "pm_smoke_test:1967",
+   "pm_random_test:990"
+  ]
+ },
+ {
+  "id": "power-off-unisolated",
+  "file": "pm_ctrl.sv",
+  "bug": "power-down cuts the supply before isolating",
+  "verdict": "KILLED",
+  "detected_by": "SVA a_saved_before_power_off",
+  "failing_runs": 14,
+  "runs": 16,
+  "first_failing": [
+   "pm_smoke_test:990",
+   "pm_smoke_test:1967",
+   "pm_random_test:990"
+  ]
+ },
+ {
+  "id": "save-lost",
+  "file": "pm_subsystem.sv",
+  "bug": "retention storage never captures the context",
+  "verdict": "KILLED",
+  "detected_by": "scoreboard: output #429: got 40412061, expected a7893225",
+  "failing_runs": 11,
+  "runs": 16,
+  "first_failing": [
+   "pm_smoke_test:990",
+   "pm_smoke_test:1967",
+   "pm_random_test:990"
+  ]
+ },
+ {
+  "id": "restore-lost",
+  "file": "pm_subsystem.sv",
+  "bug": "domain A ignores the restore pulse",
+  "verdict": "KILLED",
+  "detected_by": "scoreboard: output #429: got 52754a79, expected a7893225",
+  "failing_runs": 11,
+  "runs": 16,
+  "first_failing": [
+   "pm_smoke_test:990",
+   "pm_smoke_test:1967",
+   "pm_random_test:990"
+  ]
+ },
+ {
+  "id": "no-iso-cell",
+  "file": "pm_subsystem.sv",
+  "bug": "isolation cell missing on domain A's FIFO write",
+  "verdict": "KILLED",
+  "detected_by": "SVA a_iso_a_clamps",
+  "failing_runs": 16,
+  "runs": 16,
+  "first_failing": [
+   "pm_smoke_test:990",
+   "pm_smoke_test:1967",
+   "pm_random_test:990"
+  ]
+ },
+ {
+  "id": "binary-pointer",
+  "file": "pm_async_fifo.sv",
+  "bug": "FIFO write pointer crosses clock domains in binary",
+  "verdict": "KILLED",
+  "detected_by": "SVA a_wgray_one_bit",
+  "failing_runs": 16,
+  "runs": 16,
+  "first_failing": [
+   "pm_smoke_test:990",
+   "pm_smoke_test:1967",
+   "pm_random_test:990"
+  ]
+ },
+ {
+  "id": "reset-unsynchronized",
+  "file": "pm_subsystem.sv",
+  "bug": "domain reset released asynchronously (no synchronizer)",
+  "verdict": "KILLED",
+  "detected_by": "SVA a_reset_release_synchronous",
+  "failing_runs": 14,
+  "runs": 16,
+  "first_failing": [
+   "pm_smoke_test:990",
+   "pm_random_test:990",
+   "pm_random_test:1967"
+  ]
+ },
+ {
+  "id": "icg-no-latch",
+  "file": "pm_cells.sv",
+  "bug": "clock gate without the enable latch (glitches)",
+  "verdict": "KILLED",
+  "detected_by": "SVA a_gclk_falls_with_root",
+  "failing_runs": 16,
+  "runs": 16,
+  "first_failing": [
+   "pm_smoke_test:990",
+   "pm_smoke_test:1967",
+   "pm_random_test:990"
+  ]
+ },
+ {
+  "id": "ready-ignores-gate",
+  "file": "pm_domains.sv",
+  "bug": "domain A offers READY while its clock is gated",
+  "verdict": "EQUIVALENT",
+  "detected_by": "the controller only gates a stopped domain and only releases stop after the clock is back (assertion a_gated_domain_is_stopped), so READY is already low whenever the gate is closed",
+  "failing_runs": 0,
+  "runs": 16,
+  "first_failing": []
+ },
+ {
+  "id": "illegal-allowed",
+  "file": "pm_ctrl.sv",
+  "bug": "controller accepts A_GATED -> ALL_RET",
+  "verdict": "KILLED",
+  "detected_by": "SVA a_legal_transition",
+  "failing_runs": 2,
+  "runs": 16,
+  "first_failing": [
+   "pm_smoke_test:990",
+   "pm_smoke_test:1967"
+  ]
+ },
+ {
+  "id": "no-timeout",
+  "file": "pm_ctrl.sv",
+  "bug": "acknowledgement timeout never fires",
+  "verdict": "KILLED",
+  "detected_by": "test check: transition to A_RET never finished",
+  "failing_runs": 2,
+  "runs": 16,
+  "first_failing": [
+   "pm_fault_test:990",
+   "pm_fault_test:1967"
+  ]
+ },
+ {
+  "id": "busy-not-rejected",
+  "file": "pm_ctrl.sv",
+  "bug": "a second request during a transition restarts the sequencer",
+  "verdict": "KILLED",
+  "detected_by": "test check: second request not refused: 00002008",
+  "failing_runs": 2,
+  "runs": 16,
+  "first_failing": [
+   "pm_busy_test:990",
+   "pm_busy_test:1967"
+  ]
+ }
+]

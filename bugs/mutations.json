@@ -1,0 +1,115 @@
+[
+ {
+  "id": "stale-idle",
+  "file": "pm_subsystem.sv",
+  "find": "assign quiesced = stop_s[d] && idle_raw[d];",
+  "replace": "assign quiesced = idle_raw[d];",
+  "bug": "controller trusts 'idle' before its stop request has reached the domain (the original bug)"
+ },
+ {
+  "id": "stale-power-good",
+  "file": "pm_ctrl.sv",
+  "find": "OP_PWR1:    if (!hs_phase && !pwr_ok_s[dom]) begin",
+  "replace": "OP_PWR1:    if (!hs_phase) begin",
+  "bug": "power-up accepts a stale power-good from a switch still ramping down (the original bug)"
+ },
+ {
+  "id": "write-when-full",
+  "file": "pm_domains.sv",
+  "find": "assign out_valid = push;",
+  "replace": "assign out_valid = ov && clk_on;",
+  "bug": "domain A drives the FIFO write while it is full (the original bug)"
+ },
+ {
+  "id": "iso-before-reset-release",
+  "file": "pm_ctrl.sv",
+  "find": "0: return OP_PWR1; 1: return OP_CLK1; 2: return OP_RST0; 3: return OP_RESTORE;\n                    4: return OP_ISO0;",
+  "replace": "0: return OP_PWR1; 1: return OP_CLK1; 2: return OP_ISO0; 3: return OP_RESTORE;\n                    4: return OP_RST0;",
+  "bug": "power-up removes isolation before releasing reset and restoring"
+ },
+ {
+  "id": "clock-before-power",
+  "file": "pm_ctrl.sv",
+  "find": "0: return OP_PWR1; 1: return OP_CLK1;",
+  "replace": "0: return OP_CLK1; 1: return OP_PWR1;",
+  "bug": "power-up enables the clock before the supply is good"
+ },
+ {
+  "id": "power-off-unisolated",
+  "file": "pm_ctrl.sv",
+  "find": "0: return OP_STOP1; 1: return OP_WAIT_IDLE; 2: return OP_ISO1; 3: return OP_SAVE;",
+  "replace": "0: return OP_STOP1; 1: return OP_WAIT_IDLE; 2: return OP_PWR0; 3: return OP_SAVE;",
+  "bug": "power-down cuts the supply before isolating"
+ },
+ {
+  "id": "save-lost",
+  "file": "pm_subsystem.sv",
+  "find": "else if (save_pulse[d]) ret_store[d] <= ret_q[d];",
+  "replace": "else if (1'b0) ret_store[d] <= ret_q[d];",
+  "bug": "retention storage never captures the context"
+ },
+ {
+  "id": "restore-lost",
+  "file": "pm_subsystem.sv",
+  "find": ".restore(restore_pulse[0])",
+  "replace": ".restore(1'b0)",
+  "bug": "domain A ignores the restore pulse"
+ },
+ {
+  "id": "no-iso-cell",
+  "file": "pm_subsystem.sv",
+  "find": "u_iso_a_wr   (.iso(iso[0])",
+  "replace": "u_iso_a_wr   (.iso(1'b0)",
+  "bug": "isolation cell missing on domain A's FIFO write"
+ },
+ {
+  "id": "binary-pointer",
+  "file": "pm_async_fifo.sv",
+  "find": "wgray <= bin2gray(wbin_n);",
+  "replace": "wgray <= wbin_n;",
+  "bug": "FIFO write pointer crosses clock domains in binary"
+ },
+ {
+  "id": "reset-unsynchronized",
+  "file": "pm_subsystem.sv",
+  "find": "pm_reset_sync u_drs (.clk(clk_root[d]), .arst_n(por_n && !rst_req[d]), .rst_n(dom_rst_n[d]));",
+  "replace": "assign dom_rst_n[d] = por_n && !rst_req[d];",
+  "bug": "domain reset released asynchronously (no synchronizer)"
+ },
+ {
+  "id": "icg-no-latch",
+  "file": "pm_cells.sv",
+  "find": "assign gclk = clk & en_l;",
+  "replace": "assign gclk = clk & en;",
+  "bug": "clock gate without the enable latch (glitches)"
+ },
+ {
+  "id": "ready-ignores-gate",
+  "file": "pm_domains.sv",
+  "find": "assign in_ready = clk_on && !stop && (!ov || !fifo_full);",
+  "replace": "assign in_ready = !stop && (!ov || !fifo_full);",
+  "bug": "domain A offers READY while its clock is gated",
+  "equivalent": "the controller only gates a stopped domain and only releases stop after the clock is back (assertion a_gated_domain_is_stopped), so READY is already low whenever the gate is closed"
+ },
+ {
+  "id": "illegal-allowed",
+  "file": "pm_ctrl.sv",
+  "find": "{ST_ON, ST_A_GATED}, {ST_A_GATED, ST_ON},",
+  "replace": "{ST_ON, ST_A_GATED}, {ST_A_GATED, ST_ON}, {ST_A_GATED, ST_ALL_RET},",
+  "bug": "controller accepts A_GATED -> ALL_RET"
+ },
+ {
+  "id": "no-timeout",
+  "file": "pm_ctrl.sv",
+  "find": "if (wait_cnt >= timeout) begin",
+  "replace": "if (1'b0) begin",
+  "bug": "acknowledgement timeout never fires"
+ },
+ {
+  "id": "busy-not-rejected",
+  "file": "pm_ctrl.sv",
+  "find": "                        if (busy) begin\n                            st_err <= 1'b1; err_code <= 4'd2;\n                        end else if",
+  "replace": "                        if (1'b0) begin\n                            st_err <= 1'b1; err_code <= 4'd2;\n                        end else if",
+  "bug": "a second request during a transition restarts the sequencer"
+ }
+]

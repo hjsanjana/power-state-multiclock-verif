@@ -1,0 +1,572 @@
+{
+ "runs": 48,
+ "passed": 48,
+ "words_checked": 30432,
+ "transitions": 1944,
+ "illegal_rejected": 200,
+ "sva_failures": 0,
+ "coverage": {
+  "transition ON>A_GATED": 633,
+  "transition A_GATED>ON": 626,
+  "transition ON>A_RET": 199,
+  "transition A_RET>ON": 136,
+  "transition A_RET>ALL_RET": 76,
+  "transition ALL_RET>A_RET": 24,
+  "transition ALL_RET>ON": 46,
+  "transition ON>OFF": 45,
+  "transition OFF>ON": 147,
+  "transition FAULT>OFF": 12,
+  "illegal request rejected": 200,
+  "every illegal request refused in every state": 6,
+  "request while busy rejected": 48,
+  "power-switch timeout -> FAULT": 12,
+  "power-on reset during a transition": 22,
+  "power-up while the switch is still ramping down": 18,
+  "clock gated with words in flight": 518,
+  "clk_a faster than clk_b": 35,
+  "clk_b faster than clk_a": 13,
+  "clk_aon slower than both": 42
+ },
+ "coverage_hit": 20,
+ "coverage_bins": 20,
+ "latency_ns": {
+  "ALL_RET>A_RET": {
+   "n": 24,
+   "mean": 677,
+   "max": 1128
+  },
+  "ALL_RET>ON": {
+   "n": 42,
+   "mean": 1409,
+   "max": 2031
+  },
+  "A_GATED>ON": {
+   "n": 626,
+   "mean": 89,
+   "max": 161
+  },
+  "A_RET>ALL_RET": {
+   "n": 71,
+   "mean": 760,
+   "max": 1128
+  },
+  "A_RET>ON": {
+   "n": 132,
+   "mean": 576,
+   "max": 903
+  },
+  "FAULT>OFF": {
+   "n": 12,
+   "mean": 562,
+   "max": 738
+  },
+  "OFF>ON": {
+   "n": 135,
+   "mean": 1107,
+   "max": 1425
+  },
+  "ON>A_GATED": {
+   "n": 633,
+   "mean": 177,
+   "max": 405
+  },
+  "ON>A_RET": {
+   "n": 189,
+   "mean": 657,
+   "max": 1128
+  },
+  "ON>OFF": {
+   "n": 32,
+   "mean": 1289,
+   "max": 1870
+  }
+ },
+ "sva_covers": {
+  "c_saved_and_restored": 252,
+  "c_quiesce_wait": 3893,
+  "c_fault": 594,
+  "c_write_blocked_full": 31852
+ },
+ "runs_detail": [
+  {
+   "run": "pm_busy_test_1967",
+   "passed": true,
+   "clocks": "clk_aon 32.24 ns, clk_a 7.08 ns, clk_b 16.82 ns (a:b ratio 2.38), ramp 30-400 ns, 30 transitions",
+   "words": 137,
+   "lost_to_por": 0,
+   "transitions": 9,
+   "rejected": 0,
+   "sva_failures": 0
+  },
+  {
+   "run": "pm_busy_test_2944",
+   "passed": true,
+   "clocks": "clk_aon 25.86 ns, clk_a 6.76 ns, clk_b 9.25 ns (a:b ratio 1.37), ramp 30-400 ns, 30 transitions",
+   "words": 200,
+   "lost_to_por": 0,
+   "transitions": 10,
+   "rejected": 0,
+   "sva_failures": 0
+  },
+  {
+   "run": "pm_busy_test_3921",
+   "passed": true,
+   "clocks": "clk_aon 15.64 ns, clk_a 6.04 ns, clk_b 8.54 ns (a:b ratio 1.41), ramp 30-400 ns, 30 transitions",
+   "words": 193,
+   "lost_to_por": 0,
+   "transitions": 10,
+   "rejected": 0,
+   "sva_failures": 0
+  },
+  {
+   "run": "pm_busy_test_4898",
+   "passed": true,
+   "clocks": "clk_aon 18.57 ns, clk_a 8.17 ns, clk_b 13.17 ns (a:b ratio 1.61), ramp 30-400 ns, 30 transitions",
+   "words": 132,
+   "lost_to_por": 0,
+   "transitions": 9,
+   "rejected": 0,
+   "sva_failures": 0
+  },
+  {
+   "run": "pm_busy_test_5875",
+   "passed": true,
+   "clocks": "clk_aon 14.00 ns, clk_a 6.10 ns, clk_b 10.75 ns (a:b ratio 1.76), ramp 30-400 ns, 30 transitions",
+   "words": 156,
+   "lost_to_por": 0,
+   "transitions": 10,
+   "rejected": 0,
+   "sva_failures": 0
+  },
+  {
+   "run": "pm_busy_test_990",
+   "passed": true,
+   "clocks": "clk_aon 25.89 ns, clk_a 3.92 ns, clk_b 3.34 ns (a:b ratio 0.85), ramp 30-400 ns, 30 transitions",
+   "words": 334,
+   "lost_to_por": 0,
+   "transitions": 9,
+   "rejected": 0,
+   "sva_failures": 0
+  },
+  {
+   "run": "pm_fault_test_1967",
+   "passed": true,
+   "clocks": "clk_aon 32.24 ns, clk_a 7.08 ns, clk_b 16.82 ns (a:b ratio 2.38), ramp 30-400 ns, 30 transitions",
+   "words": 231,
+   "lost_to_por": 0,
+   "transitions": 7,
+   "rejected": 2,
+   "sva_failures": 0
+  },
+  {
+   "run": "pm_fault_test_2944",
+   "passed": true,
+   "clocks": "clk_aon 25.86 ns, clk_a 6.76 ns, clk_b 9.25 ns (a:b ratio 1.37), ramp 30-400 ns, 30 transitions",
+   "words": 368,
+   "lost_to_por": 0,
+   "transitions": 7,
+   "rejected": 2,
+   "sva_failures": 0
+  },
+  {
+   "run": "pm_fault_test_3921",
+   "passed": true,
+   "clocks": "clk_aon 15.64 ns, clk_a 6.04 ns, clk_b 8.54 ns (a:b ratio 1.41), ramp 30-400 ns, 30 transitions",
+   "words": 399,
+   "lost_to_por": 0,
+   "transitions": 7,
+   "rejected": 2,
+   "sva_failures": 0
+  },
+  {
+   "run": "pm_fault_test_4898",
+   "passed": true,
+   "clocks": "clk_aon 18.57 ns, clk_a 8.17 ns, clk_b 13.17 ns (a:b ratio 1.61), ramp 30-400 ns, 30 transitions",
+   "words": 276,
+   "lost_to_por": 0,
+   "transitions": 7,
+   "rejected": 2,
+   "sva_failures": 0
+  },
+  {
+   "run": "pm_fault_test_5875",
+   "passed": true,
+   "clocks": "clk_aon 14.00 ns, clk_a 6.10 ns, clk_b 10.75 ns (a:b ratio 1.76), ramp 30-400 ns, 30 transitions",
+   "words": 336,
+   "lost_to_por": 0,
+   "transitions": 7,
+   "rejected": 2,
+   "sva_failures": 0
+  },
+  {
+   "run": "pm_fault_test_990",
+   "passed": true,
+   "clocks": "clk_aon 25.89 ns, clk_a 3.92 ns, clk_b 3.34 ns (a:b ratio 0.85), ramp 30-400 ns, 30 transitions",
+   "words": 796,
+   "lost_to_por": 0,
+   "transitions": 7,
+   "rejected": 2,
+   "sva_failures": 0
+  },
+  {
+   "run": "pm_gating_test_1967",
+   "passed": true,
+   "clocks": "clk_aon 32.24 ns, clk_a 7.08 ns, clk_b 16.82 ns (a:b ratio 2.38), ramp 30-400 ns, 30 transitions",
+   "words": 629,
+   "lost_to_por": 0,
+   "transitions": 81,
+   "rejected": 0,
+   "sva_failures": 0
+  },
+  {
+   "run": "pm_gating_test_2944",
+   "passed": true,
+   "clocks": "clk_aon 25.86 ns, clk_a 6.76 ns, clk_b 9.25 ns (a:b ratio 1.37), ramp 30-400 ns, 30 transitions",
+   "words": 956,
+   "lost_to_por": 0,
+   "transitions": 81,
+   "rejected": 0,
+   "sva_failures": 0
+  },
+  {
+   "run": "pm_gating_test_3921",
+   "passed": true,
+   "clocks": "clk_aon 15.64 ns, clk_a 6.04 ns, clk_b 8.54 ns (a:b ratio 1.41), ramp 30-400 ns, 30 transitions",
+   "words": 700,
+   "lost_to_por": 0,
+   "transitions": 81,
+   "rejected": 0,
+   "sva_failures": 0
+  },
+  {
+   "run": "pm_gating_test_4898",
+   "passed": true,
+   "clocks": "clk_aon 18.57 ns, clk_a 8.17 ns, clk_b 13.17 ns (a:b ratio 1.61), ramp 30-400 ns, 30 transitions",
+   "words": 557,
+   "lost_to_por": 0,
+   "transitions": 81,
+   "rejected": 0,
+   "sva_failures": 0
+  },
+  {
+   "run": "pm_gating_test_5875",
+   "passed": true,
+   "clocks": "clk_aon 14.00 ns, clk_a 6.10 ns, clk_b 10.75 ns (a:b ratio 1.76), ramp 30-400 ns, 30 transitions",
+   "words": 584,
+   "lost_to_por": 0,
+   "transitions": 81,
+   "rejected": 0,
+   "sva_failures": 0
+  },
+  {
+   "run": "pm_gating_test_990",
+   "passed": true,
+   "clocks": "clk_aon 25.89 ns, clk_a 3.92 ns, clk_b 3.34 ns (a:b ratio 0.85), ramp 30-400 ns, 30 transitions",
+   "words": 1736,
+   "lost_to_por": 0,
+   "transitions": 81,
+   "rejected": 0,
+   "sva_failures": 0
+  },
+  {
+   "run": "pm_por_test_1967",
+   "passed": true,
+   "clocks": "clk_aon 32.24 ns, clk_a 7.08 ns, clk_b 16.82 ns (a:b ratio 2.38), ramp 30-400 ns, 30 transitions",
+   "words": 503,
+   "lost_to_por": 95,
+   "transitions": 15,
+   "rejected": 0,
+   "sva_failures": 0
+  },
+  {
+   "run": "pm_por_test_2944",
+   "passed": true,
+   "clocks": "clk_aon 25.86 ns, clk_a 6.76 ns, clk_b 9.25 ns (a:b ratio 1.37), ramp 30-400 ns, 30 transitions",
+   "words": 788,
+   "lost_to_por": 57,
+   "transitions": 15,
+   "rejected": 0,
+   "sva_failures": 0
+  },
+  {
+   "run": "pm_por_test_3921",
+   "passed": true,
+   "clocks": "clk_aon 15.64 ns, clk_a 6.04 ns, clk_b 8.54 ns (a:b ratio 1.41), ramp 30-400 ns, 30 transitions",
+   "words": 784,
+   "lost_to_por": 56,
+   "transitions": 15,
+   "rejected": 0,
+   "sva_failures": 0
+  },
+  {
+   "run": "pm_por_test_4898",
+   "passed": true,
+   "clocks": "clk_aon 18.57 ns, clk_a 8.17 ns, clk_b 13.17 ns (a:b ratio 1.61), ramp 30-400 ns, 30 transitions",
+   "words": 559,
+   "lost_to_por": 68,
+   "transitions": 15,
+   "rejected": 0,
+   "sva_failures": 0
+  },
+  {
+   "run": "pm_por_test_5875",
+   "passed": true,
+   "clocks": "clk_aon 14.00 ns, clk_a 6.10 ns, clk_b 10.75 ns (a:b ratio 1.76), ramp 30-400 ns, 30 transitions",
+   "words": 614,
+   "lost_to_por": 60,
+   "transitions": 15,
+   "rejected": 0,
+   "sva_failures": 0
+  },
+  {
+   "run": "pm_por_test_990",
+   "passed": true,
+   "clocks": "clk_aon 25.89 ns, clk_a 3.92 ns, clk_b 3.34 ns (a:b ratio 0.85), ramp 30-400 ns, 30 transitions",
+   "words": 1644,
+   "lost_to_por": 9,
+   "transitions": 15,
+   "rejected": 0,
+   "sva_failures": 0
+  },
+  {
+   "run": "pm_quiesce_test_1967",
+   "passed": true,
+   "clocks": "clk_aon 11.00 ns, clk_a 14.01 ns, clk_b 4.00 ns (a:b ratio 0.29), ramp 30-400 ns, 30 transitions",
+   "words": 642,
+   "lost_to_por": 0,
+   "transitions": 153,
+   "rejected": 0,
+   "sva_failures": 0
+  },
+  {
+   "run": "pm_quiesce_test_2944",
+   "passed": true,
+   "clocks": "clk_aon 11.97 ns, clk_a 14.58 ns, clk_b 4.00 ns (a:b ratio 0.27), ramp 30-400 ns, 30 transitions",
+   "words": 797,
+   "lost_to_por": 0,
+   "transitions": 155,
+   "rejected": 0,
+   "sva_failures": 0
+  },
+  {
+   "run": "pm_quiesce_test_3921",
+   "passed": true,
+   "clocks": "clk_aon 11.20 ns, clk_a 13.21 ns, clk_b 4.00 ns (a:b ratio 0.30), ramp 30-400 ns, 30 transitions",
+   "words": 944,
+   "lost_to_por": 0,
+   "transitions": 157,
+   "rejected": 0,
+   "sva_failures": 0
+  },
+  {
+   "run": "pm_quiesce_test_4898",
+   "passed": true,
+   "clocks": "clk_aon 11.70 ns, clk_a 15.43 ns, clk_b 4.00 ns (a:b ratio 0.26), ramp 30-400 ns, 30 transitions",
+   "words": 688,
+   "lost_to_por": 0,
+   "transitions": 145,
+   "rejected": 0,
+   "sva_failures": 0
+  },
+  {
+   "run": "pm_quiesce_test_5875",
+   "passed": true,
+   "clocks": "clk_aon 11.13 ns, clk_a 17.15 ns, clk_b 4.00 ns (a:b ratio 0.23), ramp 30-400 ns, 30 transitions",
+   "words": 507,
+   "lost_to_por": 0,
+   "transitions": 155,
+   "rejected": 0,
+   "sva_failures": 0
+  },
+  {
+   "run": "pm_quiesce_test_990",
+   "passed": true,
+   "clocks": "clk_aon 10.77 ns, clk_a 12.62 ns, clk_b 4.00 ns (a:b ratio 0.32), ramp 30-400 ns, 30 transitions",
+   "words": 880,
+   "lost_to_por": 0,
+   "transitions": 147,
+   "rejected": 0,
+   "sva_failures": 0
+  },
+  {
+   "run": "pm_random_test_1967",
+   "passed": true,
+   "clocks": "clk_aon 32.24 ns, clk_a 7.08 ns, clk_b 16.82 ns (a:b ratio 2.38), ramp 30-400 ns, 30 transitions",
+   "words": 822,
+   "lost_to_por": 0,
+   "transitions": 27,
+   "rejected": 5,
+   "sva_failures": 0
+  },
+  {
+   "run": "pm_random_test_2944",
+   "passed": true,
+   "clocks": "clk_aon 25.86 ns, clk_a 6.76 ns, clk_b 9.25 ns (a:b ratio 1.37), ramp 30-400 ns, 30 transitions",
+   "words": 1062,
+   "lost_to_por": 0,
+   "transitions": 25,
+   "rejected": 7,
+   "sva_failures": 0
+  },
+  {
+   "run": "pm_random_test_3921",
+   "passed": true,
+   "clocks": "clk_aon 15.64 ns, clk_a 6.04 ns, clk_b 8.54 ns (a:b ratio 1.41), ramp 30-400 ns, 30 transitions",
+   "words": 1145,
+   "lost_to_por": 0,
+   "transitions": 29,
+   "rejected": 3,
+   "sva_failures": 0
+  },
+  {
+   "run": "pm_random_test_4898",
+   "passed": true,
+   "clocks": "clk_aon 18.57 ns, clk_a 8.17 ns, clk_b 13.17 ns (a:b ratio 1.61), ramp 30-400 ns, 30 transitions",
+   "words": 768,
+   "lost_to_por": 0,
+   "transitions": 26,
+   "rejected": 6,
+   "sva_failures": 0
+  },
+  {
+   "run": "pm_random_test_5875",
+   "passed": true,
+   "clocks": "clk_aon 14.00 ns, clk_a 6.10 ns, clk_b 10.75 ns (a:b ratio 1.76), ramp 30-400 ns, 30 transitions",
+   "words": 693,
+   "lost_to_por": 0,
+   "transitions": 23,
+   "rejected": 8,
+   "sva_failures": 0
+  },
+  {
+   "run": "pm_random_test_990",
+   "passed": true,
+   "clocks": "clk_aon 25.89 ns, clk_a 3.92 ns, clk_b 3.34 ns (a:b ratio 0.85), ramp 30-400 ns, 30 transitions",
+   "words": 1697,
+   "lost_to_por": 0,
+   "transitions": 29,
+   "rejected": 3,
+   "sva_failures": 0
+  },
+  {
+   "run": "pm_retention_test_1967",
+   "passed": true,
+   "clocks": "clk_aon 32.24 ns, clk_a 7.08 ns, clk_b 16.82 ns (a:b ratio 2.38), ramp 30-400 ns, 30 transitions",
+   "words": 383,
+   "lost_to_por": 0,
+   "transitions": 21,
+   "rejected": 0,
+   "sva_failures": 0
+  },
+  {
+   "run": "pm_retention_test_2944",
+   "passed": true,
+   "clocks": "clk_aon 25.86 ns, clk_a 6.76 ns, clk_b 9.25 ns (a:b ratio 1.37), ramp 30-400 ns, 30 transitions",
+   "words": 513,
+   "lost_to_por": 0,
+   "transitions": 21,
+   "rejected": 0,
+   "sva_failures": 0
+  },
+  {
+   "run": "pm_retention_test_3921",
+   "passed": true,
+   "clocks": "clk_aon 15.64 ns, clk_a 6.04 ns, clk_b 8.54 ns (a:b ratio 1.41), ramp 30-400 ns, 30 transitions",
+   "words": 483,
+   "lost_to_por": 0,
+   "transitions": 22,
+   "rejected": 0,
+   "sva_failures": 0
+  },
+  {
+   "run": "pm_retention_test_4898",
+   "passed": true,
+   "clocks": "clk_aon 18.57 ns, clk_a 8.17 ns, clk_b 13.17 ns (a:b ratio 1.61), ramp 30-400 ns, 30 transitions",
+   "words": 364,
+   "lost_to_por": 0,
+   "transitions": 19,
+   "rejected": 0,
+   "sva_failures": 0
+  },
+  {
+   "run": "pm_retention_test_5875",
+   "passed": true,
+   "clocks": "clk_aon 14.00 ns, clk_a 6.10 ns, clk_b 10.75 ns (a:b ratio 1.76), ramp 30-400 ns, 30 transitions",
+   "words": 397,
+   "lost_to_por": 0,
+   "transitions": 23,
+   "rejected": 0,
+   "sva_failures": 0
+  },
+  {
+   "run": "pm_retention_test_990",
+   "passed": true,
+   "clocks": "clk_aon 25.89 ns, clk_a 3.92 ns, clk_b 3.34 ns (a:b ratio 0.85), ramp 30-400 ns, 30 transitions",
+   "words": 1197,
+   "lost_to_por": 0,
+   "transitions": 20,
+   "rejected": 0,
+   "sva_failures": 0
+  },
+  {
+   "run": "pm_smoke_test_1967",
+   "passed": true,
+   "clocks": "clk_aon 32.24 ns, clk_a 7.08 ns, clk_b 16.82 ns (a:b ratio 2.38), ramp 30-400 ns, 30 transitions",
+   "words": 311,
+   "lost_to_por": 0,
+   "transitions": 12,
+   "rejected": 26,
+   "sva_failures": 0
+  },
+  {
+   "run": "pm_smoke_test_2944",
+   "passed": true,
+   "clocks": "clk_aon 25.86 ns, clk_a 6.76 ns, clk_b 9.25 ns (a:b ratio 1.37), ramp 30-400 ns, 30 transitions",
+   "words": 428,
+   "lost_to_por": 0,
+   "transitions": 12,
+   "rejected": 26,
+   "sva_failures": 0
+  },
+  {
+   "run": "pm_smoke_test_3921",
+   "passed": true,
+   "clocks": "clk_aon 15.64 ns, clk_a 6.04 ns, clk_b 8.54 ns (a:b ratio 1.41), ramp 30-400 ns, 30 transitions",
+   "words": 429,
+   "lost_to_por": 0,
+   "transitions": 12,
+   "rejected": 26,
+   "sva_failures": 0
+  },
+  {
+   "run": "pm_smoke_test_4898",
+   "passed": true,
+   "clocks": "clk_aon 18.57 ns, clk_a 8.17 ns, clk_b 13.17 ns (a:b ratio 1.61), ramp 30-400 ns, 30 transitions",
+   "words": 369,
+   "lost_to_por": 0,
+   "transitions": 12,
+   "rejected": 26,
+   "sva_failures": 0
+  },
+  {
+   "run": "pm_smoke_test_5875",
+   "passed": true,
+   "clocks": "clk_aon 14.00 ns, clk_a 6.10 ns, clk_b 10.75 ns (a:b ratio 1.76), ramp 30-400 ns, 30 transitions",
+   "words": 356,
+   "lost_to_por": 0,
+   "transitions": 12,
+   "rejected": 26,
+   "sva_failures": 0
+  },
+  {
+   "run": "pm_smoke_test_990",
+   "passed": true,
+   "clocks": "clk_aon 25.89 ns, clk_a 3.92 ns, clk_b 3.34 ns (a:b ratio 0.85), ramp 30-400 ns, 30 transitions",
+   "words": 945,
+   "lost_to_por": 0,
+   "transitions": 12,
+   "rejected": 26,
+   "sva_failures": 0
+  }
+ ]
+}
