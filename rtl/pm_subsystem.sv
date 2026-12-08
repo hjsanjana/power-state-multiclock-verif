@@ -71,6 +71,11 @@ module pm_subsystem (
     assign clk_root   = {clk_b, clk_a};
     assign rst_root_n = {rst_b_aon_n, rst_a_aon_n};
     assign pwr_ok     = {pwr_ok_b, pwr_ok_a};
+    // Isolation cells clamp while the controller asks for it AND while the power-on-reset pin is low.
+    // Before the always-on reset has reached the controller its iso outputs are random, and an
+    // unpowered domain's pins are garbage: without this term the garbage can pass at power-on.
+    logic [1:0] iso_cell;
+    assign iso_cell = iso | {2{!por_n}};
 
     for (genvar d = 0; d < 2; d++) begin : g_dom
         // clock enable: synchronized, then a glitch-free gate
@@ -93,7 +98,7 @@ module pm_subsystem (
         // domain AND it has drained: idle alone could be a stale reading from before the stop arrived.
         logic quiesced;
         assign quiesced = stop_s[d] && idle_raw[d];
-        pm_iso #(.W(1), .CLAMP(1'b1)) u_iso_idle (.iso(iso[d]), .d(quiesced), .q(idle_iso[d]));
+        pm_iso #(.W(1), .CLAMP(1'b1)) u_iso_idle (.iso(iso_cell[d]), .d(quiesced), .q(idle_iso[d]));
         pm_sync2 u_ack_en  (.clk(clk_aon), .rst_n(rst_aon_n), .d(clk_on[d]),    .q(clk_en_ack[d]));
         // the domain reset is also reported back to the controller as data (lint: SYNCASYNCNET waived)
         pm_sync2 u_ack_rst (.clk(clk_aon), .rst_n(rst_aon_n), .d(dom_rst_n[d]), .q(rst_n_ack[d]));
@@ -113,9 +118,9 @@ module pm_subsystem (
     // the domain's pins carry garbage while it is unpowered (simulation model)
     pm_pd_out #(.W(35)) u_pins_a (.clk(clk_a), .pwr_ok(pwr_ok_a), .d({a_idle_dom, a_ready_dom, a_valid_dom, a_data_dom}),
                                   .q({idle_raw[0], a_ready_raw, a_out_valid_raw, a_out_data_raw}));
-    pm_iso #(.W(1))  u_iso_a_rdy  (.iso(iso[0]), .d(a_ready_raw),     .q(a_in_ready));
-    pm_iso #(.W(1))  u_iso_a_wr   (.iso(iso[0]), .d(a_out_valid_raw), .q(fifo_wr));
-    pm_iso #(.W(32)) u_iso_a_data (.iso(iso[0]), .d(a_out_data_raw),  .q(fifo_wdata));
+    pm_iso #(.W(1))  u_iso_a_rdy  (.iso(iso_cell[0]), .d(a_ready_raw),     .q(a_in_ready));
+    pm_iso #(.W(1))  u_iso_a_wr   (.iso(iso_cell[0]), .d(a_out_valid_raw), .q(fifo_wr));
+    pm_iso #(.W(32)) u_iso_a_data (.iso(iso_cell[0]), .d(a_out_data_raw),  .q(fifo_wdata));
 
     // ---------------- always-on FIFO ----------------
     logic        fifo_rd, fifo_empty;
@@ -136,7 +141,7 @@ module pm_subsystem (
     );
     pm_pd_out #(.W(35)) u_pins_b (.clk(clk_b), .pwr_ok(pwr_ok_b), .d({b_idle_dom, b_rd_dom, b_valid_dom, b_data_dom}),
                                   .q({idle_raw[1], b_rd_raw, b_out_valid_raw, b_out_data_raw}));
-    pm_iso #(.W(1))  u_iso_b_rd   (.iso(iso[1]), .d(b_rd_raw),        .q(fifo_rd));
-    pm_iso #(.W(1))  u_iso_b_vld  (.iso(iso[1]), .d(b_out_valid_raw), .q(b_out_valid));
-    pm_iso #(.W(32)) u_iso_b_data (.iso(iso[1]), .d(b_out_data_raw),  .q(b_out_data));
+    pm_iso #(.W(1))  u_iso_b_rd   (.iso(iso_cell[1]), .d(b_rd_raw),        .q(fifo_rd));
+    pm_iso #(.W(1))  u_iso_b_vld  (.iso(iso_cell[1]), .d(b_out_valid_raw), .q(b_out_valid));
+    pm_iso #(.W(32)) u_iso_b_data (.iso(iso_cell[1]), .d(b_out_data_raw),  .q(b_out_data));
 endmodule

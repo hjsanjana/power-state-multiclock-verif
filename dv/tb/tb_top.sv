@@ -29,7 +29,7 @@ module tb_top;
     );
 
     bind pm_subsystem pm_sva u_sva (
-        .clk_aon, .rst_aon_n, .clk_root, .rst_root_n, .gclk, .pwr_ok, .pwr_en, .iso, .clk_en, .rst_req, .stop,
+        .por_n, .clk_aon, .rst_aon_n, .clk_root, .rst_root_n, .gclk, .pwr_ok, .pwr_en, .iso, .clk_en, .rst_req, .stop,
         .save_req, .restore_req, .save_done, .restore_done, .pwr_ok_s, .clk_en_ack, .rst_n_ack, .idle_s,
         .dom_rst_n, .pm_state, .pm_target, .pm_busy, .fifo_wr, .fifo_full, .fifo_rd, .fifo_empty,
         .a_in_ready, .b_out_valid, .clk_on, .stop_s

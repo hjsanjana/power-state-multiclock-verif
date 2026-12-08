@@ -31,6 +31,8 @@ The order is the point. Each arrow is an assertion in `dv/sva/pm_sva.sv`:
 | State changes follow the legal graph, only at the end of a sequence | `a_legal_transition`, `a_state_changes_only_at_end` |
 | FIFO Gray pointers change one bit at a time | `a_wgray_one_bit`, `a_rgray_one_bit` |
 | No write when full, no read when empty; isolation clamps hold | `a_no_write_when_full`, `a_no_read_when_empty`, `a_iso_*_clamps` |
+| A clock is gated only while its domain is stopped or isolated | `a_gated_domain_is_stopped` |
+| Nothing leaves a domain during power-on reset, from time zero | `a_clamped_during_por_a`, `a_clamped_during_por_b` |
 
 ## Making power loss visible in an ordinary simulator
 
@@ -87,9 +89,9 @@ retention, FAULT recovery, power-on reset) and resets its own model at the
 same points. "Every word in came out exactly once, correctly transformed" is
 checked across every transition, under random clock ratios and back-pressure.
 
-## Three bugs the regression found in my own RTL
+## Four bugs found in my own RTL
 
-All three are realistic, and all three are now seeded bugs that the campaign
+All four are realistic, and all four are now seeded bugs that the campaign
 must catch again.
 
 1. **Stale idle.** The controller set STOP and then waited for the domain's
@@ -109,6 +111,14 @@ must catch again.
    was full. The FIFO ignored the write, so data was fine, but the interface
    contract was broken (`a_no_write_when_full`, found only in the gating test,
    where the sink is slow).
+
+4. **Isolation not safe at power-on.** Found by a clean-clone `make run`
+   on seed 1, a seed the regression list does not contain. Until the first
+   `clk_aon` edge applies reset, the controller's `iso` outputs hold random
+   power-up values while domain B is unpowered and driving garbage, so a
+   word appeared at the sink at 9 ns. Fix: `iso_cell = iso | !por_n`, so the
+   clamps hold from time zero without needing a clock. Checked by
+   `a_clamped_during_por_a/b`, which no reset disables.
 
 Bugs 1 and 2 never showed up in the directed smoke test. They needed a random
 clock ratio and a reset at the wrong moment, which is the argument for

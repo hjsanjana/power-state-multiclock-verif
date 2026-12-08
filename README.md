@@ -30,10 +30,10 @@ power up:    (power-good low) -> power on -> clock on -> release reset -> [resto
 |---|---|
 | **Regression** | 8 tests x 6 seeds: **48/48 pass**, every seed with new random clock periods (from domain B 4x faster than A to A 2.4x faster than B), jitter and power-switch ramp times |
 | **Data integrity** | **30 K words** checked end to end across **1,944 power-state transitions**; a word lost, duplicated or corrupted by any transition fails the run |
-| **Assertions** | 19 SVA properties (most instantiated once per domain) on sequencing order, clocks, resets, isolation clamps and FIFO pointers: 0 failures |
+| **Assertions** | 21 SVA properties (most instantiated once per domain) on sequencing order, clocks, resets, isolation clamps and FIFO pointers: 0 failures |
 | **Functional coverage** | **20/20 bins**: every legal transition, every illegal request refused in every state (200 refusals), busy requests, switch timeout into FAULT, power-on reset mid-transition, re-power while a switch is still ramping down, clock ratio classes |
-| **Seeded bugs** | **15/15 caught**, each by the assertion or check meant for it; 1 more proven unobservable (see below) |
-| **Bugs found in my own RTL** | 3 (stale idle, stale power-good, write into a full FIFO); all now seeded bugs |
+| **Seeded bugs** | **16/16 caught**, each by the assertion or check meant for it; 1 more proven unobservable (see below) |
+| **Bugs found in my own RTL** | 4 (stale idle, stale power-good, write into a full FIFO, isolation not safe at power-on); all now seeded bugs |
 
 Full regression report: [`results/regression.md`](results/regression.md)
 (coverage, latency per transition, SVA cover counts, every run with its clocks).
@@ -76,6 +76,7 @@ flops and wires.
 | FIFO Gray pointers change one bit at a time | `a_wgray_one_bit`, `a_rgray_one_bit` |
 | No write when full, no read when empty; isolation clamps hold | `a_no_write_when_full`, `a_no_read_when_empty`, `a_iso_*_clamps` |
 | A clock is gated only while its domain is stopped or isolated | `a_gated_domain_is_stopped` |
+| From time zero, nothing leaves a domain during power-on reset | `a_clamped_during_por_a`, `a_clamped_during_por_b` |
 
 ## The UVM environment
 
@@ -101,7 +102,7 @@ flops and wires.
 | `pm_busy_test` | requests during a running transition are refused, the running one completes |
 | `pm_por_test` | power-on reset in the middle of transitions and traffic; re-power while switches are still ramping down |
 
-## Three bugs the regression found in my RTL
+## Four bugs found in my RTL
 
 1. **Stale idle.** The controller set STOP and waited for the domain's idle
    flag, which came back through a synchronizer, so the first reading could
@@ -117,8 +118,19 @@ flops and wires.
    was full. No data was lost, but the interface contract was broken
    (`a_no_write_when_full`, only in the gating test where the sink is slow).
 
+4. **Isolation not safe at power-on.** A clean-clone check ran `make run`
+   with its default seed 1, which the regression never uses, and the
+   scoreboard saw a word at 9 ns. Until the first always-on clock edge
+   applies reset, the controller's isolation outputs hold random power-up
+   values, and domain B, still unpowered, drives garbage. Silicon has the same
+   hazard. Fix: the isolation cells also clamp while the POR pin is low, and
+   `a_clamped_during_por_a/b` check it from time zero, with no reset
+   disabling them.
+
 Bugs 1 and 2 never appeared in the directed smoke test. They needed a random
-clock ratio and a reset at the wrong moment.
+clock ratio and a reset at the wrong moment. Bug 4 needed a seed outside the
+regression list. That is the case for keeping `make run` on a different seed
+than `make regress`.
 
 ## Seeded bugs
 
@@ -132,12 +144,13 @@ targets the bug.
 | controller trusts 'idle' before its stop request has reached the domain (the original bug) | `pm_subsystem.sv` | SVA `a_quiesced_before_isolation` | 2/16 |
 | power-up accepts a stale power-good from a switch still ramping down (the original bug) | `pm_ctrl.sv` | SVA `a_no_clock_without_power` | 2/16 |
 | domain A drives the FIFO write while it is full (the original bug) | `pm_domains.sv` | SVA `a_no_write_when_full` | 8/16 |
+| isolation depends only on the controller, whose outputs are random until its reset arrives (the bug found by a clean-clone run) | `pm_subsystem.sv` | SVA `a_clamped_during_por_a` | 7/16 |
 | power-up removes isolation before releasing reset and restoring | `pm_ctrl.sv` | SVA `a_iso_release_needs_live_domain` | 16/16 |
 | power-up enables the clock before the supply is good | `pm_ctrl.sv` | SVA `a_no_clock_without_power` | 16/16 |
 | power-down cuts the supply before isolating | `pm_ctrl.sv` | SVA `a_saved_before_power_off` | 14/16 |
 | retention storage never captures the context | `pm_subsystem.sv` | scoreboard (wrong output after a power cycle) | 11/16 |
 | domain A ignores the restore pulse | `pm_subsystem.sv` | scoreboard (wrong output after a power cycle) | 11/16 |
-| isolation cell missing on domain A's FIFO write | `pm_subsystem.sv` | SVA `a_iso_a_clamps` | 16/16 |
+| isolation cell missing on domain A's FIFO write | `pm_subsystem.sv` | SVA `a_clamped_during_por_a` | 16/16 |
 | FIFO write pointer crosses clock domains in binary | `pm_async_fifo.sv` | SVA `a_wgray_one_bit` | 16/16 |
 | domain reset released asynchronously (no synchronizer) | `pm_subsystem.sv` | SVA `a_reset_release_synchronous` | 14/16 |
 | clock gate without the enable latch (glitches) | `pm_cells.sv` | SVA `a_gclk_falls_with_root` | 16/16 |

@@ -4,6 +4,7 @@
 // so a simulator without power-aware support can still enforce them.
 
 module pm_sva (
+    input logic        por_n,
     input logic        clk_aon,
     input logic        rst_aon_n,
     input logic [1:0]  clk_root,
@@ -44,6 +45,14 @@ module pm_sva (
                (f == ALL_RET && t == ON) || (f == ON && t == OFF) || (f == OFF && t == ON) ||
                (f == FAULT && t == OFF) || (t == FAULT);           // a timeout may fault any transition
     endfunction
+
+    // ---------------- power-on ----------------
+    // Not disabled by any reset: from time zero, before the always-on reset has reached the
+    // controller, the isolation cells must already keep unpowered domains' garbage in.
+    a_clamped_during_por_a: assert property (@(posedge clk_root[0]) !por_n |-> !fifo_wr && !a_in_ready)
+        else $error("domain A signal escaped isolation during power-on reset");
+    a_clamped_during_por_b: assert property (@(posedge clk_root[1]) !por_n |-> !fifo_rd && !b_out_valid)
+        else $error("domain B signal escaped isolation during power-on reset");
 
     // ---------------- system state machine ----------------
     a_legal_transition: assert property (@(posedge clk_aon) disable iff (!rst_aon_n)

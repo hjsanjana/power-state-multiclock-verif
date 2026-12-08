@@ -21,6 +21,13 @@
   "bug": "domain A drives the FIFO write while it is full (the original bug)"
  },
  {
+  "id": "iso-not-por-safe",
+  "file": "pm_subsystem.sv",
+  "find": "assign iso_cell = iso | {2{!por_n}};",
+  "replace": "assign iso_cell = iso;",
+  "bug": "isolation depends only on the controller, whose outputs are random until its reset arrives (the bug found by a clean-clone run)"
+ },
+ {
   "id": "iso-before-reset-release",
   "file": "pm_ctrl.sv",
   "find": "0: return OP_PWR1; 1: return OP_CLK1; 2: return OP_RST0; 3: return OP_RESTORE;\n                    4: return OP_ISO0;",
@@ -58,7 +65,7 @@
  {
   "id": "no-iso-cell",
   "file": "pm_subsystem.sv",
-  "find": "u_iso_a_wr   (.iso(iso[0])",
+  "find": "u_iso_a_wr   (.iso(iso_cell[0])",
   "replace": "u_iso_a_wr   (.iso(1'b0)",
   "bug": "isolation cell missing on domain A's FIFO write"
  },

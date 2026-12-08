@@ -40,6 +40,20 @@
   ]
  },
  {
+  "id": "iso-not-por-safe",
+  "file": "pm_subsystem.sv",
+  "bug": "isolation depends only on the controller, whose outputs are random until its reset arrives (the bug found by a clean-clone run)",
+  "verdict": "KILLED",
+  "detected_by": "SVA a_clamped_during_por_a",
+  "failing_runs": 7,
+  "runs": 16,
+  "first_failing": [
+   "pm_smoke_test:990",
+   "pm_random_test:990",
+   "pm_retention_test:990"
+  ]
+ },
+ {
   "id": "iso-before-reset-release",
   "file": "pm_ctrl.sv",
   "bug": "power-up removes isolation before releasing reset and restoring",
@@ -114,7 +128,7 @@
   "file": "pm_subsystem.sv",
   "bug": "isolation cell missing on domain A's FIFO write",
   "verdict": "KILLED",
-  "detected_by": "SVA a_iso_a_clamps",
+  "detected_by": "SVA a_clamped_during_por_a",
   "failing_runs": 16,
   "runs": 16,
   "first_failing": [
